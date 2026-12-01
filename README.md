@@ -13,6 +13,16 @@ make setup
 make dev
 ```
 
+On **Windows (PowerShell)**, if `createdb` or `mosquitto` is not on your `PATH`, add PostgreSQL and Mosquitto first:
+
+```powershell
+$env:Path += ";C:\Program Files\PostgreSQL\18\bin;C:\Program Files\mosquitto"
+createdb -U postgres solar_grid
+$env:DATABASE_URL = "postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/solar_grid"
+python -m grid.setup
+honcho start
+```
+
 Adjust `DATABASE_URL` if your database uses TCP or a dedicated user. For separate terminals, export the same value for both setup and dev. Open **http://127.0.0.1:5173** and sign in with one of the passwords shown by setup. They are also stored in `.local/config.json`. Use a shell with Python, PostgreSQL, Node, and Mosquitto on its PATH. Press Ctrl+C in Honcho to stop the application processes.
 
 The broker listens on loopback port 18883, the API on port 8000, and the web app on port 5173. Use `make dev PROCESSES='broker api web'` followed by `.venv/bin/python -m grid.simulator --count 5` in a second shell for the five-meter demo.

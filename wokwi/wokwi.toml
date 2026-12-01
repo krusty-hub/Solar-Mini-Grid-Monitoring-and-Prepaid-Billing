@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "build/grid_meter.ino.bin"
+elf = "build/grid_meter.ino.elf"
